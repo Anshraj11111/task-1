@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultural Affairs - IIT Bombay</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Header Section */
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 20;
+            padding: 20px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .iit-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white;
+            opacity: 0;
+            animation: fadeInLeft 1s ease-out 0.5s forwards;
+        }
+
+        .logo-emblem {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .logo-text h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .social-nav {
+            display: flex;
+            gap: 15px;
+            opacity: 0;
+            animation: fadeInRight 1s ease-out 1s forwards;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: #ff6b35;
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Background Animation */
+        .bg-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.15;
+            animation: float 8s ease-in-out infinite;
+            font-size: 2rem;
+        }
+
+        .music-note { color: #ff6b35; top: 15%; left: 10%; animation-delay: 0s; }
+        .art-brush { color: #f7931e; top: 70%; right: 15%; animation-delay: 2s; }
+        .drama-mask { color: #00d4ff; bottom: 25%; left: 20%; animation-delay: 4s; }
+        .dance-icon { color: #ff4081; top: 35%; right: 25%; animation-delay: 1.5s; }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.15;
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+                opacity: 0.3;
+            }
+        }
+
+        .glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.1; }
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 0 50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #00d4ff, #ff4081);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 4s ease infinite;
+            text-shadow: 0 0 40px rgba(255, 107, 53, 0.3);
+            line-height: 1.1;
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.8s forwards;
+            color: #ff6b35;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .hero-tagline {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1.2s forwards;
+            color: rgba(255, 255, 255, 0.9);
+            font-style: italic;
+        }
+
+        .hero-description {
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1.6s forwards;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* CTA Section */
+        .cta-section {
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 2s forwards;
+        }
+
+        .cta-container {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 18px 45px;
+            border: none;
+            border-radius: 50px;
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .cta-primary {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            box-shadow: 0 12px 35px rgba(255, 107, 53, 0.4);
+            border: 2px solid transparent;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 45px rgba(255, 107, 53, 0.6);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: #00d4ff;
+            border: 2px solid #00d4ff;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-secondary:hover {
+            background: #00d4ff;
+            color: #1a1a2e;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 212, 255, 0.4);
+        }
+
+        /* Activities Section */
+        .activities-section {
+            padding: 20px 0;
+            opacity: 0;
+            animation: slideUp 1s ease-out 2.5s forwards;
+        }
+
+        .activities-showcase {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .activity-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 20px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-width: 110px;
+            flex: 1;
+            max-width: 140px;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .activity-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .activity-name {
+            font-size: 0.9rem;
+            color: white;
+            font-weight: 500;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Particle System */
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            animation: particle 12s linear infinite;
+        }
+
+        .particle-orange { background: #ff6b35; }
+        .particle-blue { background: #00d4ff; }
+        .particle-pink { background: #ff4081; }
+
+        @keyframes particle {
+            0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(200px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container { padding: 0 15px; }
+            .header-content { padding: 0 15px; }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                padding: 0 20px;
+            }
+            
+            .social-nav {
+                order: -1;
+            }
+            
+            .logo-emblem {
+                width: 50px;
+                height: 50px;
+                font-size: 1rem;
+            }
+            
+            .logo-text h3 {
+                font-size: 1rem;
+            }
+            
+            .main-content {
+                padding: 150px 0 30px;
+            }
+            
+            .hero-description {
+                margin-bottom: 2rem;
+            }
+            
+            .cta-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .cta-btn {
+                width: 100%;
+                max-width: 280px;
+                padding: 16px 35px;
+            }
+            
+            .activities-showcase {
+                gap: 15px;
+                padding: 0 10px;
+            }
+            
+            .activity-card {
+                min-width: 90px;
+                max-width: 110px;
+                padding: 15px 10px;
+            }
+            
+            .activity-icon {
+                font-size: 1.8rem;
+                margin-bottom: 8px;
+            }
+            
+            .activity-name {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-content {
+                padding: 0 15px;
+            }
+            
+            .main-content {
+                padding: 130px 0 20px;
+            }
+            
+            .hero-tagline {
+                margin-bottom: 1.5rem;
+            }
+            
+            .hero-description {
+                margin-bottom: 1.5rem;
+            }
+            
+            .cta-section {
+                margin-bottom: 2rem;
+            }
+            
+            .activities-showcase {
+                gap: 10px;
+                padding: 0;
+            }
+            
+            .activity-card {
+                min-width: 75px;
+                max-width: 90px;
+                padding: 12px 8px;
+            }
+            
+            .activity-icon {
+                font-size: 1.5rem;
+                margin-bottom: 5px;
+            }
+            
+            .activity-name {
+                font-size: 0.75rem;
+            }
+            
+            .social-link {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .activities-showcase {
+                gap: 8px;
+            }
+            
+            .activity-card {
+                min-width: 65px;
+                max-width: 80px;
+                padding: 10px 6px;
+            }
+            
+            .activity-name {
+                font-size: 0.7rem;
+            }
+        }
+
+        /* Landscape mobile */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .main-content {
+                padding: 100px 0 20px;
+            }
+            
+            .hero-description {
+                margin-bottom: 1.5rem;
+            }
+            
+            .cta-section {
+                margin-bottom: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero-section">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="iit-logo">
+                    <div class="logo-emblem">IIT</div>
+                    <div class="logo-text">
+                        <h3>IIT Bombay</h3>
+                        <p>Cultural Affairs</p>
+                    </div>
+                </div>
+                
+                <nav class="social-nav">
+                    <a href="#" class="social-link" title="Instagram">📷</a>
+                    <a href="#" class="social-link" title="Facebook">📘</a>
+                    <a href="#" class="social-link" title="YouTube">📹</a>
+                    <a href="#" class="social-link" title="Twitter">🐦</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Background Animation -->
+        <div class="bg-animation">
+            <div class="glow"></div>
+            <div class="floating-element music-note">♪</div>
+            <div class="floating-element art-brush">🎨</div>
+            <div class="floating-element drama-mask">🎭</div>
+            <div class="floating-element dance-icon">💃</div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">CULTURAL AFFAIRS</h1>
+                    <p class="hero-subtitle">IIT BOMBAY</p>
+                    <p class="hero-tagline">"Where Tradition Meets Innovation"</p>
+                    <p class="hero-description">
+                        Experience the vibrant cultural landscape of India's premier technological institute. 
+                        From classical Indian arts to contemporary expressions, we celebrate creativity, 
+                        diversity, and excellence. Join us in creating unforgettable memories through 
+                        music, dance, drama, literature, and artistic endeavors.
+                    </p>
+                    
+                    <div class="cta-section">
+                        <div class="cta-container">
+                            <a href="#" class="cta-btn cta-primary">Join Our Community</a>
+                            <a href="#" class="cta-btn cta-secondary">Explore Events</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Activities Section -->
+        <section class="activities-section">
+            <div class="container">
+                <div class="activities-showcase">
+                    <div class="activity-card" data-activity="music">
+                        <div class="activity-icon">🎵</div>
+                        <div class="activity-name">Music</div>
+                    </div>
+                    <div class="activity-card" data-activity="dance">
+                        <div class="activity-icon">💃</div>
+                        <div class="activity-name">Dance</div>
+                    </div>
+                    <div class="activity-card" data-activity="drama">
+                        <div class="activity-icon">🎭</div>
+                        <div class="activity-name">Theatre</div>
+                    </div>
+                    <div class="activity-card" data-activity="art">
+                        <div class="activity-icon">🎨</div>
+                        <div class="activity-name">Visual Arts</div>
+                    </div>
+                    <div class="activity-card" data-activity="literature">
+                        <div class="activity-icon">📚</div>
+                        <div class="activity-name">Literature</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <script>
+        // Particle system
+        function createParticle() {
+            const particle = document.createElement('div');
+            const colors = ['particle-orange', 'particle-blue', 'particle-pink'];
+            const colorClass = colors[Math.floor(Math.random() * colors.length)];
+            
+            particle.className = `particle ${colorClass}`;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particle.style.animationDuration = (Math.random() * 4 + 8) + 's';
+            
+            document.querySelector('.bg-animation').appendChild(particle);
+            
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.parentNode.removeChild(particle);
+                }
+            }, 12000);
+        }
+
+        setInterval(createParticle, 300);
+
+        // Activity card interactions
+        const activityCards = document.querySelectorAll('.activity-card');
+        activityCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const activity = card.dataset.activity;
+                const colors = {
+                    music: '#ff6b35',
+                    dance: '#ff4081', 
+                    drama: '#00d4ff',
+                    art: '#f7931e',
+                    literature: '#9c27b0'
+                };
+                card.style.boxShadow = `0 15px 40px ${colors[activity]}40`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.boxShadow = '0 15px 40px rgba(0, 0, 0, 0.2)';
+            });
+        });
+
+        // Button ripple effect
+        document.querySelectorAll('.cta-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                const rect = btn.getBoundingClientRect();
+                const ripple = document.createElement('div');
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    background: rgba(255, 255, 255, 0.3);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    left: ${x}px;
+                    top: ${y}px;
+                    animation: ripple 0.6s ease-out;
+                    pointer-events: none;
+                `;
+                
+                btn.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Logo hover effect
+        const logoEmblem = document.querySelector('.logo-emblem');
+        logoEmblem.addEventListener('mouseenter', () => {
+            logoEmblem.style.transform = 'scale(1.1) rotate(5deg)';
+        });
+        
+        logoEmblem.addEventListener('mouseleave', () => {
+            logoEmblem.style.transform = 'scale(1) rotate(0deg)';
+        });
+
+        // Add ripple keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to { transform: scale(2); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
